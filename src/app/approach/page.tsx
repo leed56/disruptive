@@ -78,7 +78,7 @@ const DETAILED_STAGES = [
 export default function ApproachPage() {
   return (
     <>
-      <section className="border-b border-paper-200 bg-paper-50 py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-paper-200 bg-paper-50 pb-14 pt-28 sm:pb-16 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">

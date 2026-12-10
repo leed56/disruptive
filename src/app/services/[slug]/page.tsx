@@ -56,7 +56,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   return (
     <>
       {/* Hero */}
-      <section className="bg-navy-950 surface-grid-dark py-16 text-paper-50 sm:py-20 lg:py-24">
+      <section className="bg-navy-950 surface-grid-dark pb-14 pt-28 text-paper-50 sm:pb-16 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Link
             href="/services"

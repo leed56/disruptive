@@ -39,7 +39,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pt-18 lg:pb-12 lg:pt-20">
+        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-14 lg:pt-36">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-950/60 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />

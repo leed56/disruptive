@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <section className="bg-paper-50 py-16 sm:py-20 lg:py-24">
+    <section className="bg-paper-50 pb-16 pt-28 sm:pb-20 sm:pt-32">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
           Legal

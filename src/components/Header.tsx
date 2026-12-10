@@ -12,7 +12,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isDarkHeroRoute = pathname === "/";
+  const isDarkHeroRoute =
+    pathname === "/" ||
+    (pathname.startsWith("/services/") && pathname !== "/services");
 
   useEffect(() => {
     const onScroll = () => {
@@ -42,9 +44,9 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 w-full transition-colors duration-200 ${
         useDarkSurface
-          ? "bg-navy-950/95 border-b border-white/10"
+          ? "bg-navy-950/80 border-b border-white/10"
           : "bg-paper-50/95 border-b border-paper-200 shadow-[0_1px_2px_rgba(9,17,32,0.04)]"
       } backdrop-blur-md`}
     >
