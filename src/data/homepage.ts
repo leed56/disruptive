@@ -1,21 +1,15 @@
 export const SELECTED_PROJECTS = [
   {
     name: "Nexus ERP",
-    category: "Business Platform · ERP",
+    category: "Enterprise Platform · ERP",
     description:
-      "An enterprise resource planning platform built to bring core operations, inventory, and management workflows into one connected system.",
+      "A comprehensive enterprise resource planning solution designed to unify inventory, finance, sales, procurement, and multi-branch business operations in one dependable system.",
   },
   {
-    name: "Soma Tanzanian School App",
-    category: "Education · Web & Mobile",
+    name: "BrainCoins",
+    category: "Education · Quiz App",
     description:
-      "A school management application developed for the Tanzanian education sector to simplify administration and school communication.",
-  },
-  {
-    name: "Braincoins",
-    category: "Digital Product",
-    description:
-      "A custom digital platform engineered for clear user experience, reliable performance, and ongoing product growth.",
+      "A Grade 6–11 Sri Lankan school quiz application featuring G.C.E. O/L past papers and interactive practice in English, Sinhala, and Tamil.",
   },
   {
     name: "Mueen",
@@ -24,10 +18,16 @@ export const SELECTED_PROJECTS = [
       "A quiz and learning application built for Saudi government school students to practice subjects, test knowledge, and support classroom learning.",
   },
   {
-    name: "Lakbiz",
-    category: "Business Platform",
+    name: "Soma Tanzanian School App",
+    category: "Education · Web & Mobile",
     description:
-      "A custom business platform built to streamline commercial operations and connect users with clear, accessible tools.",
+      "A school management application developed for the Tanzanian education sector to simplify administration and school communication.",
+  },
+  {
+    name: "Lakbiz",
+    category: "Business Directory & Platform",
+    description:
+      "A Sri Lankan business directory and commercial platform connecting local businesses, services, and customers in one accessible place.",
   },
 ] as const;
 
