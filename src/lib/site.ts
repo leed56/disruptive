@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
   name: "Disruptive Solutions",
   legalName: "Disruptive Solutions (Pvt) Ltd",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://disrutpive.lk").replace(/\/+$/, ""),
-  domain: "disrutpive.lk",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://disruptive.lk").replace(/\/+$/, ""),
+  domain: "disruptive.lk",
   country: "Sri Lanka",
   tagline: "Intelligent software. Real business impact.",
   description:
