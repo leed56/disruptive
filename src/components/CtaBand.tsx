@@ -20,7 +20,7 @@ export function CtaBand({
 }: CtaBandProps) {
   return (
     <section className="bg-navy-950 surface-grid-dark border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-400">
             Start a Conversation

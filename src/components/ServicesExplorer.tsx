@@ -11,7 +11,7 @@ export function ServicesExplorer() {
     SERVICES.find((service) => service.slug === activeSlug) ?? SERVICES[0];
 
   return (
-    <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+    <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
       {/* Left Interactive Rail */}
       <div
         role="tablist"
@@ -27,7 +27,7 @@ export function ServicesExplorer() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => setActiveSlug(service.slug)}
-              className={`group flex w-full items-center justify-between gap-4 py-5 pl-4 pr-3 text-left transition-colors ${
+              className={`group flex w-full items-center justify-between gap-4 py-4 pl-4 pr-3 text-left transition-colors ${
                 isSelected
                   ? "border-l-2 border-l-accent-600 bg-paper-50"
                   : "border-l-2 border-l-transparent hover:bg-paper-50/60"
@@ -68,7 +68,7 @@ export function ServicesExplorer() {
       <div
         role="tabpanel"
         aria-label={activeService.title}
-        className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-paper-50 p-7 sm:p-10 lg:col-span-7"
+        className="flex flex-col justify-between rounded-2xl border border-paper-200 bg-paper-50 p-6 sm:p-8 lg:col-span-7"
       >
         <div>
           <div className="flex items-center justify-between">
@@ -90,7 +90,7 @@ export function ServicesExplorer() {
             {activeService.homepageSummary}
           </p>
 
-          <div className="mt-8 border-t border-paper-200 pt-6">
+          <div className="mt-6 border-t border-paper-200 pt-5">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
               What We Build
             </p>
@@ -111,7 +111,7 @@ export function ServicesExplorer() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-3.5 border-t border-paper-200 pt-6">
+        <div className="mt-7 flex flex-wrap items-center gap-3.5 border-t border-paper-200 pt-5">
           <Link
             href={`/services/${activeService.slug}`}
             className="inline-flex min-h-[46px] items-center gap-2 rounded-md bg-navy-950 px-5 py-2.5 text-sm font-semibold text-paper-50 transition-colors hover:bg-navy-800"

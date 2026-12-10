@@ -12,14 +12,14 @@ import {
 
 export function ProjectShowcase() {
   return (
-    <section id="projects" className="bg-paper-50 py-24 lg:py-32">
+    <section id="projects" className="bg-paper-50 py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
               Selected Work
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink-950 sm:text-5xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-ink-950 sm:text-4xl">
               Built for real operations, schools and markets.
             </h2>
           </div>
@@ -33,9 +33,9 @@ export function ProjectShowcase() {
         </div>
 
         {/* Asymmetric Editorial Bento Grid */}
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           {/* 1. FLAGSHIP FULL-WIDTH: NEXUS ERP */}
-          <article className="bento-card relative overflow-hidden rounded-2xl border border-white/10 bg-navy-950 p-7 text-paper-50 shadow-[0_24px_60px_rgba(6,12,24,0.16)] sm:p-10 lg:col-span-12 lg:p-12">
+          <article className="bento-card relative overflow-hidden rounded-2xl border border-white/10 bg-navy-950 p-6 text-paper-50 shadow-[0_20px_50px_rgba(6,12,24,0.16)] sm:p-8 lg:col-span-12 lg:p-9">
             <div
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-400/10 blur-3xl"
               aria-hidden="true"
@@ -122,7 +122,7 @@ export function ProjectShowcase() {
           </article>
 
           {/* 2. BRAINCOINS — Wide Editorial Card */}
-          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-7 shadow-[0_8px_30px_rgba(9,17,32,0.04)] sm:p-9 lg:col-span-7">
+          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 shadow-[0_6px_24px_rgba(9,17,32,0.04)] sm:p-7 lg:col-span-7">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-paper-200 bg-paper-50 px-3 py-1 font-mono text-[11px] font-medium text-accent-700">
@@ -145,7 +145,7 @@ export function ProjectShowcase() {
             </div>
 
             {/* Trilingual Product Detail Strip */}
-            <div className="mt-8 rounded-xl border border-paper-200 bg-paper-50 p-5">
+            <div className="mt-6 rounded-xl border border-paper-200 bg-paper-50 p-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-500">
                 Trilingual Curriculum Support
               </p>
@@ -172,7 +172,7 @@ export function ProjectShowcase() {
           </article>
 
           {/* 3. MUEEN — Focused Dark-Tinted Accent Card */}
-          <article className="bento-card flex flex-col justify-between rounded-2xl border border-navy-800 bg-navy-900 p-7 text-paper-50 shadow-[0_12px_36px_rgba(6,12,24,0.12)] sm:p-9 lg:col-span-5">
+          <article className="bento-card flex flex-col justify-between rounded-2xl border border-navy-800 bg-navy-900 p-6 text-paper-50 shadow-[0_12px_32px_rgba(6,12,24,0.12)] sm:p-7 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] font-medium text-accent-300">
@@ -191,7 +191,7 @@ export function ProjectShowcase() {
               </p>
             </div>
 
-            <div className="mt-8 space-y-2.5 rounded-xl border border-white/10 bg-navy-950/70 p-4">
+            <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-navy-950/70 p-4">
               {[
                 "Structured subject quiz practice",
                 "Designed for Saudi government school students",
@@ -212,7 +212,7 @@ export function ProjectShowcase() {
           </article>
 
           {/* 4. SOMA TANZANIAN SCHOOL APP */}
-          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-7 shadow-[0_8px_30px_rgba(9,17,32,0.04)] sm:p-9 lg:col-span-6">
+          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 shadow-[0_6px_24px_rgba(9,17,32,0.04)] sm:p-7 lg:col-span-6">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-paper-200 bg-paper-50 px-3 py-1 font-mono text-[11px] font-medium text-accent-700">
                 <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function ProjectShowcase() {
           </article>
 
           {/* 5. LAKBIZ */}
-          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-7 shadow-[0_8px_30px_rgba(9,17,32,0.04)] sm:p-9 lg:col-span-6">
+          <article className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 shadow-[0_6px_24px_rgba(9,17,32,0.04)] sm:p-7 lg:col-span-6">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-paper-200 bg-paper-50 px-3 py-1 font-mono text-[11px] font-medium text-accent-700">
                 <Building2 className="h-3.5 w-3.5" aria-hidden="true" />

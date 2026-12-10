@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="bg-navy-950 text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:py-14">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5 lg:col-span-5">
             <Wordmark variant="dark" />
@@ -67,7 +67,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {currentYear} {SITE_CONFIG.legalName}. All rights reserved.
           </p>
