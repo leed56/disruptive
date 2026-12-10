@@ -12,12 +12,20 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5 lg:col-span-5">
             <Wordmark variant="dark" />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
               A Sri Lankan software development and AI solutions company serving
               local and international businesses with practical, well-engineered
               digital products.
             </p>
-            <p className="mt-5 text-xs font-medium tracking-wide uppercase text-slate-500">
+            <p className="mt-4 text-sm">
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="font-medium text-accent-400 transition-colors hover:text-accent-300"
+              >
+                {SITE_CONFIG.email}
+              </a>
+            </p>
+            <p className="mt-4 text-xs font-medium tracking-wide uppercase text-slate-500">
               AI Applications &bull; Custom Software &bull; Business Automation
             </p>
           </div>

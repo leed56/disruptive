@@ -84,8 +84,14 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2.5">
               You may request access to, correction of, or deletion of personal
-              information you have submitted through this website by reaching
-              out via our{" "}
+              information you have submitted through this website by emailing{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="font-medium text-accent-700 underline underline-offset-2 hover:text-ink-950"
+              >
+                {SITE_CONFIG.email}
+              </a>{" "}
+              or reaching out via our{" "}
               <Link
                 href="/contact"
                 className="font-medium text-accent-700 underline underline-offset-2 hover:text-ink-950"

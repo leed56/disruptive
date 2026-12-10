@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
-import { buildAbsoluteUrl } from "@/lib/site";
+import { Check, Mail } from "lucide-react";
+import { SITE_CONFIG, buildAbsoluteUrl } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -48,7 +48,20 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               define the next step.
             </p>
 
-            <div className="mt-10 rounded-xl border border-paper-200 bg-white p-6">
+            <div className="mt-7 rounded-xl border border-paper-200 bg-white p-5">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
+                Direct Email
+              </p>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="mt-2 inline-flex items-center gap-2 text-base font-semibold text-ink-950 transition-colors hover:text-accent-700"
+              >
+                <Mail className="h-4 w-4 text-accent-600" aria-hidden="true" />
+                {SITE_CONFIG.email}
+              </a>
+            </div>
+
+            <div className="mt-5 rounded-xl border border-paper-200 bg-white p-6">
               <h2 className="text-sm font-semibold uppercase tracking-[0.1em] text-ink-950">
                 What happens after you send an enquiry
               </h2>

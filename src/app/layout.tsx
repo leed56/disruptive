@@ -69,6 +69,7 @@ export default function RootLayout({
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
     url: SITE_CONFIG.url,
+    email: SITE_CONFIG.email,
     description: SITE_CONFIG.description,
     areaServed: ["Sri Lanka", "International"],
     address: {
