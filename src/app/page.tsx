@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import {
+  SELECTED_PROJECTS,
   WHAT_WE_HELP,
   PRACTICAL_AI_CASES,
   BUSINESS_SYSTEM_CAPABILITIES,
@@ -17,7 +18,6 @@ import {
   ENGAGEMENT_OPTIONS,
   HOMEPAGE_FAQS,
 } from "@/data/homepage";
-import { HeroProductVisual } from "@/components/HeroProductVisual";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -31,13 +31,13 @@ export default function HomePage() {
       <section className="bg-navy-950 surface-grid-dark text-paper-50">
         <div className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
                 Software Engineering &amp; AI Solutions &middot; Sri Lanka
               </p>
 
-              <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-paper-50 sm:text-5xl lg:text-[56px]">
+              <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-paper-50 sm:text-5xl lg:text-[58px]">
                 Intelligent software.
                 <br />
                 <span className="text-accent-400">Real business impact.</span>
@@ -66,8 +66,43 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <HeroProductVisual />
+            <div className="lg:col-span-5">
+              <div className="rounded-xl border border-white/12 bg-navy-900/90 p-6 sm:p-7">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent-400">
+                    Our Projects
+                  </p>
+                  <span className="text-xs text-slate-400">
+                    Local &amp; International
+                  </span>
+                </div>
+
+                <ul className="mt-4 divide-y divide-white/10">
+                  {SELECTED_PROJECTS.map((project) => (
+                    <li
+                      key={project.name}
+                      className="flex items-center justify-between gap-4 py-3"
+                    >
+                      <span className="font-display text-sm font-semibold text-paper-50 sm:text-base">
+                        {project.name}
+                      </span>
+                      <span className="shrink-0 font-mono text-[11px] text-slate-400">
+                        {project.category}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-400 transition-colors hover:text-accent-300"
+                  >
+                    Explore our projects
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -77,6 +112,86 @@ export default function HomePage() {
               AI Applications &bull; Custom Software &bull; Business Automation
               &bull; Web &amp; Mobile
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* SELECTED PROJECTS */}
+      <section
+        id="projects"
+        className="border-b border-paper-200 bg-white py-20 lg:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
+                Our Projects
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold text-ink-950 sm:text-4xl">
+                Products and platforms we have built.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-600">
+                Selected software products, enterprise systems and international
+                applications developed by Disruptive Solutions.
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 transition-colors hover:text-ink-950"
+            >
+              Discuss a similar project
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SELECTED_PROJECTS.map((project, idx) => (
+              <article
+                key={project.name}
+                className="flex flex-col justify-between rounded-xl border border-paper-200 bg-paper-50 p-7 transition-colors hover:border-ink-950/25"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs font-medium text-accent-700">
+                      0{idx + 1}
+                    </span>
+                    <span className="rounded border border-paper-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-600">
+                      {project.category}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-xl font-semibold text-ink-950">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-600">
+                    {project.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+
+            <div className="flex flex-col justify-between rounded-xl border border-dashed border-paper-300 bg-white p-7">
+              <div>
+                <span className="font-mono text-xs font-medium text-ink-500">
+                  Your Project
+                </span>
+                <h3 className="mt-4 text-xl font-semibold text-ink-950">
+                  Building something new?
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-600">
+                  From ERP and education platforms to custom web, mobile and AI
+                  applications, tell us what you need to build or modernize.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-950 transition-colors hover:text-accent-700"
+                >
+                  Start a conversation
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

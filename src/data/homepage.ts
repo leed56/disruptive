@@ -1,3 +1,36 @@
+export const SELECTED_PROJECTS = [
+  {
+    name: "Nexus ERP",
+    category: "Business Platform · ERP",
+    description:
+      "An enterprise resource planning platform built to bring core operations, inventory, and management workflows into one connected system.",
+  },
+  {
+    name: "Soma Tanzanian School App",
+    category: "Education · Web & Mobile",
+    description:
+      "A school management application developed for the Tanzanian education sector to simplify administration and school communication.",
+  },
+  {
+    name: "Braincoins",
+    category: "Digital Product",
+    description:
+      "A custom digital platform engineered for clear user experience, reliable performance, and ongoing product growth.",
+  },
+  {
+    name: "Mueen",
+    category: "Education · Quiz App",
+    description:
+      "A quiz and learning application built for Saudi government school students to practice subjects, test knowledge, and support classroom learning.",
+  },
+  {
+    name: "Lakbiz",
+    category: "Business Platform",
+    description:
+      "A custom business platform built to streamline commercial operations and connect users with clear, accessible tools.",
+  },
+] as const;
+
 export const WHAT_WE_HELP = [
   {
     number: "01",
