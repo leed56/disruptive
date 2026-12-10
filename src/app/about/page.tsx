@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { buildAbsoluteUrl } from "@/lib/site";
+import { CtaBand } from "@/components/CtaBand";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "About Disruptive Solutions (Pvt) Ltd — a Sri Lankan software development and AI solutions company serving local and international businesses.",
+  alternates: {
+    canonical: buildAbsoluteUrl("/about"),
+  },
+  openGraph: {
+    title: "About | Disruptive Solutions",
+    description:
+      "A Sri Lankan technology company focused on practical custom software, AI applications and dependable engineering.",
+    url: buildAbsoluteUrl("/about"),
+  },
+};
+
+const PILLARS = [
+  {
+    number: "01",
+    title: "Understanding how businesses work",
+    description:
+      "Technology only creates value when it fits operational reality. We take time to understand your processes, constraints, staff workflows and customer expectations before recommending a solution.",
+  },
+  {
+    number: "02",
+    title: "Thoughtful product design",
+    description:
+      "Internal business systems deserve the same clarity as customer-facing products. We design clean, logical interfaces that reduce friction, shorten training time and make daily work easier.",
+  },
+  {
+    number: "03",
+    title: "Reliable engineering",
+    description:
+      "We write structured, maintainable code and choose proven foundations—keeping systems understandable, secure in their data handling and practical to extend over time.",
+  },
+  {
+    number: "04",
+    title: "Clear collaboration",
+    description:
+      "We communicate plainly without unnecessary technical jargon. You receive straightforward recommendations, visible milestones and honest trade-offs throughout delivery.",
+  },
+  {
+    number: "05",
+    title: "Continued improvement",
+    description:
+      "Software should evolve alongside your business. When ongoing support is part of our engagement, we help keep systems stable, current and aligned with new operational demands.",
+  },
+] as const;
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="border-b border-paper-200 bg-paper-50 py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
+              About Disruptive Solutions
+            </p>
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.1] text-ink-950 sm:text-5xl">
+              A Sri Lankan engineering company focused on practical software and
+              AI.
+            </h1>
+            <p className="mt-6 text-base leading-relaxed text-ink-600 sm:text-lg">
+              Disruptive Solutions (Pvt) Ltd builds custom software, AI
+              applications, web and mobile products, and business automation
+              systems for local and international clients.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="text-2xl font-semibold text-ink-950 sm:text-3xl">
+                Built for businesses that need clarity, not complexity.
+              </h2>
+            </div>
+            <div className="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-7">
+              <p>
+                Many organizations know their current tools are slowing them
+                down—whether through manual spreadsheets, disconnected software
+                platforms or repetitive administrative work—yet hesitate to
+                invest in technology because past projects felt overcomplicated
+                or poorly aligned with daily operations.
+              </p>
+              <p>
+                Disruptive Solutions exists to work differently. We act as a
+                thoughtful engineering partner: listening carefully to how your
+                business runs, defining a realistic scope and delivering clear,
+                usable software that teams can rely on.
+              </p>
+              <p>
+                From Sri Lanka, we work with businesses locally and
+                internationally—helping them launch new digital products,
+                modernize existing platforms and introduce practical AI where it
+                genuinely improves operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-paper-200 bg-paper-50 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
+              What Guides Our Work
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold text-ink-950">
+              Five commitments behind every project.
+            </h2>
+          </div>
+
+          <div className="mt-12 divide-y divide-paper-200 border-y border-paper-200 bg-white px-6 sm:px-8 rounded-xl border">
+            {PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="grid grid-cols-1 gap-3 py-7 md:grid-cols-12 md:gap-8"
+              >
+                <div className="md:col-span-5">
+                  <span className="font-mono text-xs font-medium text-accent-700">
+                    {pillar.number}
+                  </span>
+                  <h3 className="mt-1.5 text-lg font-semibold text-ink-950">
+                    {pillar.title}
+                  </h3>
+                </div>
+                <p className="text-sm leading-relaxed text-ink-600 sm:text-base md:col-span-7 md:pt-5">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/services"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-navy-950 px-5 py-2.5 text-sm font-medium text-paper-50 transition-colors hover:bg-navy-800"
+            >
+              Explore Our Services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/approach"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-paper-300 bg-white px-5 py-2.5 text-sm font-medium text-ink-950 transition-colors hover:border-ink-950/30"
+            >
+              See Our Approach
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
+  );
+}

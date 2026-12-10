@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { MAIN_NAV, SITE_CONFIG } from "@/lib/site";
+import { SERVICES } from "@/data/services";
+import { Wordmark } from "@/components/Wordmark";
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-navy-950 text-slate-300 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-5 lg:col-span-5">
+            <Wordmark variant="dark" />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+              A Sri Lankan software development and AI solutions company serving
+              local and international businesses with practical, well-engineered
+              digital products.
+            </p>
+            <p className="mt-5 text-xs font-medium tracking-wide uppercase text-slate-500">
+              AI Applications &bull; Custom Software &bull; Business Automation
+            </p>
+          </div>
+
+          <div className="md:col-span-4 lg:col-span-4">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+              Services
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="text-sm text-slate-300 transition-colors hover:text-white"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 lg:col-span-3">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+              Company
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {MAIN_NAV.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-slate-300 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/privacy-policy"
+                  className="text-sm text-slate-300 transition-colors hover:text-white"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {currentYear} {SITE_CONFIG.legalName}. All rights reserved.
+          </p>
+          <p className="text-slate-500">
+            Sri Lanka &mdash; Serving local and international clients
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
