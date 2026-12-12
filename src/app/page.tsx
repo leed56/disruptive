@@ -26,28 +26,21 @@ export default function HomePage() {
     <>
       {/* 1. FULL-BLEED ARCHITECTURAL HERO */}
       <section className="relative overflow-hidden bg-navy-950 text-paper-50">
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <Image
-            src="/images/hero-architecture.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-right opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
-        </div>
+        {/* Subtle atmospheric radial glow behind sculpture */}
+        <div
+          className="pointer-events-none absolute inset-0 hero-atmosphere"
+          aria-hidden="true"
+        />
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pb-12 lg:pt-32">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-950/60 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur-sm">
+        <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pb-12 lg:pt-28">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
                 Disruptive Solutions &middot; Sri Lanka
               </p>
 
-              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-paper-50 sm:text-5xl lg:text-[64px]">
+              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-paper-50 sm:text-5xl lg:text-[62px]">
                 Intelligent software.
                 <br />
                 <span className="text-accent-400">Real business impact.</span>
@@ -62,74 +55,36 @@ export default function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-accent-400 px-6 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(56,189,248,0.22)] transition-colors hover:bg-accent-300"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-accent-400 px-6 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(56,189,248,0.25)] transition-colors hover:bg-accent-300"
                 >
                   Discuss Your Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/20 bg-navy-950/50 px-5 py-3 text-sm font-medium text-paper-50 backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/20 bg-white/5 px-5 py-3 text-sm font-medium text-paper-50 transition-colors hover:border-white/40 hover:bg-white/10"
                 >
                   Explore Our Services
                 </Link>
               </div>
             </div>
 
-            {/* Right-hand Flagship Platforms Showcase */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/15 bg-navy-900/80 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent-400">
-                    Selected Platforms
-                  </p>
-                  <span className="font-mono text-[11px] text-slate-400">
-                    Local &amp; International
-                  </span>
-                </div>
-
-                <ul className="mt-2 divide-y divide-white/10">
-                  {[
-                    { name: "Nexus ERP", tag: "Enterprise ERP" },
-                    { name: "BrainCoins", tag: "Sri Lanka · O/L Quiz" },
-                    { name: "Mueen", tag: "Saudi Arabia · Schools" },
-                    { name: "Soma School App", tag: "Tanzania · EdTech" },
-                    { name: "Lakbiz", tag: "Sri Lanka · Directory" },
-                  ].map((item) => (
-                    <li
-                      key={item.name}
-                      className="flex items-center justify-between gap-3 py-3"
-                    >
-                      <span className="font-display text-sm font-semibold text-paper-50">
-                        {item.name}
-                      </span>
-                      <span className="rounded border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
-                        {item.tag}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-400 transition-colors hover:text-accent-300"
-                  >
-                    Explore our work
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href="mailto:inquiry@disruptive.lk"
-                    className="font-mono text-[11px] text-slate-400 transition-colors hover:text-paper-50"
-                  >
-                    inquiry@disruptive.lk
-                  </a>
-                </div>
+            {/* Right-hand Studio-Lit 3D Architectural Glass & Titanium Sculpture */}
+            <div className="relative flex items-center justify-center lg:col-span-6">
+              <div className="relative aspect-[4/3] w-full max-w-[560px] [mask-image:radial-gradient(ellipse_at_center,black_62%,transparent_98%)]">
+                <Image
+                  src="/images/hero-sculpture.jpg"
+                  alt="Precision-engineered architectural glass and brushed titanium sculpture representing modular software systems"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="object-contain"
+                />
               </div>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-2.5 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
+          <div className="mt-8 flex flex-col gap-2.5 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-10">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-300">
               AI Applications &bull; Custom Software &bull; Business Automation
               &bull; Web &amp; Mobile
