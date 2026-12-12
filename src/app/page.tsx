@@ -39,42 +39,97 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-navy-950/40" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-14 lg:pt-36">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-950/60 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
-              Disruptive Solutions &middot; Sri Lanka
-            </p>
+        <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 sm:pt-28 lg:pb-12 lg:pt-32">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-navy-950/60 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-400" />
+                Disruptive Solutions &middot; Sri Lanka
+              </p>
 
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-paper-50 sm:text-6xl lg:text-[68px]">
-              Intelligent software.
-              <br />
-              <span className="text-accent-400">Real business impact.</span>
-            </h1>
+              <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-paper-50 sm:text-5xl lg:text-[64px]">
+                Intelligent software.
+                <br />
+                <span className="text-accent-400">Real business impact.</span>
+              </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              We build AI applications, custom software and digital platforms
-              that simplify operations, connect your business and help you grow.
-            </p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                We build AI applications, custom software and digital platforms
+                that simplify operations, connect your business and help you
+                grow.
+              </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/contact"
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-accent-400 px-6 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(56,189,248,0.22)] transition-colors hover:bg-accent-300"
-              >
-                Discuss Your Project
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/20 bg-navy-950/50 px-5 py-3 text-sm font-medium text-paper-50 backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
-              >
-                Explore Our Services
-              </Link>
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-accent-400 px-6 py-3 text-sm font-semibold text-navy-950 shadow-[0_8px_30px_rgba(56,189,248,0.22)] transition-colors hover:bg-accent-300"
+                >
+                  Discuss Your Project
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/20 bg-navy-950/50 px-5 py-3 text-sm font-medium text-paper-50 backdrop-blur-sm transition-colors hover:border-white/40 hover:bg-white/10"
+                >
+                  Explore Our Services
+                </Link>
+              </div>
+            </div>
+
+            {/* Right-hand Flagship Platforms Showcase */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/15 bg-navy-900/80 p-6 shadow-[0_24px_64px_rgba(0,0,0,0.45)] backdrop-blur-md">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent-400">
+                    Selected Platforms
+                  </p>
+                  <span className="font-mono text-[11px] text-slate-400">
+                    Local &amp; International
+                  </span>
+                </div>
+
+                <ul className="mt-2 divide-y divide-white/10">
+                  {[
+                    { name: "Nexus ERP", tag: "Enterprise ERP" },
+                    { name: "BrainCoins", tag: "Sri Lanka · O/L Quiz" },
+                    { name: "Mueen", tag: "Saudi Arabia · Schools" },
+                    { name: "Soma School App", tag: "Tanzania · EdTech" },
+                    { name: "Lakbiz", tag: "Sri Lanka · Directory" },
+                  ].map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-3 py-3"
+                    >
+                      <span className="font-display text-sm font-semibold text-paper-50">
+                        {item.name}
+                      </span>
+                      <span className="rounded border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
+                        {item.tag}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-400 transition-colors hover:text-accent-300"
+                  >
+                    Explore our work
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="mailto:inquiry@disruptive.lk"
+                    className="font-mono text-[11px] text-slate-400 transition-colors hover:text-paper-50"
+                  >
+                    inquiry@disruptive.lk
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-2.5 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+          <div className="mt-10 flex flex-col gap-2.5 border-t border-white/12 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-12">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-300">
               AI Applications &bull; Custom Software &bull; Business Automation
               &bull; Web &amp; Mobile
