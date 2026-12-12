@@ -4,9 +4,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Globe2,
   Shield,
   Sparkles,
 } from "lucide-react";
+import { BRANCH_LOCATIONS } from "@/lib/site";
 import {
   WHAT_WE_HELP,
   PRACTICAL_AI_CASES,
@@ -90,7 +92,8 @@ export default function HomePage() {
               &bull; Web &amp; Mobile
             </p>
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">
-              Sri Lanka &middot; Saudi Arabia &middot; Tanzania &middot; Global
+              Sri Lanka &middot; France &middot; Saudi Arabia &middot; Kuwait
+              &middot; Morocco &middot; South Africa &middot; Turkey
             </p>
           </div>
         </div>
@@ -367,6 +370,42 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Global Presence Strip */}
+          <div className="mt-10 rounded-xl border border-paper-200 bg-white p-6">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">
+                <Globe2 className="h-4 w-4" aria-hidden="true" />
+                Global Presence
+              </div>
+              <p className="text-xs text-ink-500">
+                Local engineering leadership with international branch reach
+              </p>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {BRANCH_LOCATIONS.map((branch) => (
+                <div
+                  key={branch.country}
+                  className={`rounded-lg border px-3.5 py-2.5 ${
+                    branch.isHq
+                      ? "border-navy-950 bg-navy-950 text-paper-50"
+                      : "border-paper-200 bg-paper-50 text-ink-950"
+                  }`}
+                >
+                  <p className="font-display text-sm font-semibold">
+                    {branch.country}
+                  </p>
+                  <p
+                    className={`mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                      branch.isHq ? "text-accent-400" : "text-ink-500"
+                    }`}
+                  >
+                    {branch.region}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Engagement Options */}

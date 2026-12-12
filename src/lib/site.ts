@@ -10,6 +10,16 @@ export const SITE_CONFIG = {
     "We build AI applications, custom software and digital platforms that simplify operations, connect your business and help you grow.",
 } as const;
 
+export const BRANCH_LOCATIONS = [
+  { country: "Sri Lanka", region: "Headquarters", isHq: true },
+  { country: "France", region: "Europe", isHq: false },
+  { country: "Saudi Arabia", region: "Middle East", isHq: false },
+  { country: "Kuwait", region: "Middle East", isHq: false },
+  { country: "Morocco", region: "North Africa", isHq: false },
+  { country: "South Africa", region: "Southern Africa", isHq: false },
+  { country: "Turkey", region: "Europe & Asia", isHq: false },
+] as const;
+
 export const MAIN_NAV = [
   { label: "Services", href: "/services" },
   { label: "Our Approach", href: "/approach" },

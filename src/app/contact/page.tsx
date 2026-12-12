@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Check, Mail } from "lucide-react";
-import { SITE_CONFIG, buildAbsoluteUrl } from "@/lib/site";
+import { Check, Globe2, Mail } from "lucide-react";
+import { BRANCH_LOCATIONS, SITE_CONFIG, buildAbsoluteUrl } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
 
 export const metadata: Metadata = {
@@ -59,6 +59,27 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <Mail className="h-4 w-4 text-accent-600" aria-hidden="true" />
                 {SITE_CONFIG.email}
               </a>
+
+              <div className="mt-4 border-t border-paper-200 pt-4">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
+                  <Globe2 className="h-3.5 w-3.5 text-accent-600" aria-hidden="true" />
+                  Branches
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {BRANCH_LOCATIONS.map((branch) => (
+                    <span
+                      key={branch.country}
+                      className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                        branch.isHq
+                          ? "bg-navy-950 text-paper-50"
+                          : "bg-paper-100 text-ink-800"
+                      }`}
+                    >
+                      {branch.country}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <div className="mt-5 rounded-xl border border-paper-200 bg-white p-6">

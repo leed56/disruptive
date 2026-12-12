@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { buildAbsoluteUrl } from "@/lib/site";
+import { ArrowRight, Globe2 } from "lucide-react";
+import { BRANCH_LOCATIONS, buildAbsoluteUrl } from "@/lib/site";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
@@ -119,6 +119,50 @@ export default function AboutPage() {
                 genuinely improves operations.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-paper-200 bg-navy-950 py-14 text-paper-50 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-accent-400">
+                <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                International Branches
+              </p>
+              <h2 className="mt-2.5 text-2xl font-semibold text-paper-50 sm:text-3xl">
+                Serving clients across seven countries.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-slate-400">
+              Headquartered in Sri Lanka with branches across Europe, the Middle
+              East and Africa.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+            {BRANCH_LOCATIONS.map((branch) => (
+              <div
+                key={branch.country}
+                className={`rounded-xl border p-4 ${
+                  branch.isHq
+                    ? "border-accent-400/40 bg-accent-400/10"
+                    : "border-white/10 bg-navy-900/80"
+                }`}
+              >
+                <p className="font-display text-sm font-semibold text-paper-50">
+                  {branch.country}
+                </p>
+                <p
+                  className={`mt-1 font-mono text-[10px] uppercase tracking-[0.1em] ${
+                    branch.isHq ? "text-accent-300" : "text-slate-400"
+                  }`}
+                >
+                  {branch.region}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

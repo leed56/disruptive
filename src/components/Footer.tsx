@@ -80,7 +80,8 @@ export function Footer() {
             &copy; {currentYear} {SITE_CONFIG.legalName}. All rights reserved.
           </p>
           <p className="text-slate-500">
-            Sri Lanka &mdash; Serving local and international clients
+            Sri Lanka &middot; France &middot; Saudi Arabia &middot; Kuwait
+            &middot; Morocco &middot; South Africa &middot; Turkey
           </p>
         </div>
       </div>

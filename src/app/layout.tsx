@@ -72,7 +72,15 @@ export default function RootLayout({
     logo: `${SITE_CONFIG.url}/images/logo-mark.png`,
     email: SITE_CONFIG.email,
     description: SITE_CONFIG.description,
-    areaServed: ["Sri Lanka", "International"],
+    areaServed: [
+      "Sri Lanka",
+      "France",
+      "Saudi Arabia",
+      "Kuwait",
+      "Morocco",
+      "South Africa",
+      "Turkey",
+    ],
     address: {
       "@type": "PostalAddress",
       addressCountry: "LK",
