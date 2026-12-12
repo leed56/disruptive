@@ -231,37 +231,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. BUSINESS SYSTEMS — Compact 3-Column Capability Grid */}
-      <section className="bg-paper-50 py-14 lg:py-16">
+      {/* 6. BUSINESS SYSTEMS — Unified Hairline Grid (Zero Card Clutter) */}
+      <section className="bg-paper-50 py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
                 Business Systems
               </p>
-              <h2 className="mt-2 text-3xl font-semibold text-ink-950 sm:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-semibold text-ink-950 sm:text-3xl">
                 Software built around your operations.
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-ink-600">
-              Examples of the operational platforms and internal systems we
-              design, engineer and tailor to your organization’s workflows.
+            <p className="max-w-md text-sm text-ink-600">
+              Operational platforms and internal systems we design and tailor to
+              your workflows.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {BUSINESS_SYSTEM_CAPABILITIES.map((system) => (
+          <div className="mt-7 grid grid-cols-1 divide-y divide-paper-200 overflow-hidden rounded-xl border border-paper-200 bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
+            {BUSINESS_SYSTEM_CAPABILITIES.map((system, idx) => (
               <div
                 key={system.title}
-                className="rounded-xl border border-paper-200 bg-white p-5"
+                className={`p-5 ${
+                  idx % 3 !== 0 ? "lg:border-l lg:border-paper-200" : ""
+                } ${idx >= 3 ? "lg:border-t lg:border-paper-200" : ""} ${
+                  idx % 2 === 1 ? "sm:border-l sm:border-paper-200 lg:border-l-0" : ""
+                } ${idx >= 2 ? "sm:border-t sm:border-paper-200 lg:border-t-0" : ""}`}
               >
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent-700">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-accent-700">
                   {system.category}
                 </span>
-                <h3 className="mt-1.5 text-base font-semibold text-ink-950 sm:text-lg">
+                <h3 className="mt-1 text-base font-semibold text-ink-950">
                   {system.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
+                <p className="mt-1 text-xs leading-relaxed text-ink-600 sm:text-sm">
                   {system.description}
                 </p>
               </div>
@@ -270,43 +274,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. OUR APPROACH — Connected Horizontal Architectural Rail */}
-      <section className="border-y border-paper-200 bg-white py-14 lg:py-16">
+      {/* 7. OUR APPROACH — Dark Architectural Rail */}
+      <section className="bg-navy-950 py-12 text-paper-50 lg:py-14">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-400">
                 Our Approach
               </p>
-              <h2 className="mt-2 text-3xl font-semibold text-ink-950 sm:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-semibold text-paper-50 sm:text-3xl">
                 Clear scope. Visible progress. Practical decisions.
               </h2>
             </div>
             <Link
               href="/approach"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 transition-colors hover:text-ink-950"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-400 transition-colors hover:text-accent-300"
             >
               Read our full approach
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {APPROACH_STAGES.map((stage) => (
-              <li key={stage.name} className="relative">
+              <li key={stage.name}>
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950 font-mono text-xs font-semibold text-paper-50">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-400/40 bg-accent-400/15 font-mono text-[11px] font-semibold text-accent-300">
                     {stage.step}
                   </span>
                   <div
-                    className="h-px flex-1 bg-paper-300"
+                    className="h-px flex-1 bg-white/15"
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-ink-950">
+                <h3 className="mt-3.5 text-lg font-semibold text-paper-50">
                   {stage.name}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
+                <p className="mt-1 text-sm leading-relaxed text-slate-300">
                   {stage.description}
                 </p>
               </li>
@@ -316,14 +320,14 @@ export default function HomePage() {
       </section>
 
       {/* 8. WHY DISRUPTIVE SOLUTIONS + ENGAGEMENT OPTIONS */}
-      <section className="bg-paper-50 py-14 lg:py-16">
+      <section className="bg-paper-50 py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
                 Why Disruptive Solutions
               </p>
-              <h2 className="mt-2 text-3xl font-semibold text-ink-950">
+              <h2 className="mt-1.5 text-2xl font-semibold text-ink-950 sm:text-3xl">
                 Grounded in how businesses actually operate.
               </h2>
             </div>
@@ -336,57 +340,59 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {WORKING_PRINCIPLES.map((principle, idx) => (
-              <div
-                key={principle.title}
-                className="rounded-xl border border-paper-200 bg-white p-5"
-              >
-                <span className="font-mono text-xs font-medium text-accent-700">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-1.5 text-base font-semibold text-ink-950">
-                  {principle.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
-                  {principle.description}
-                </p>
+          <div className="mt-7 grid grid-cols-1 gap-x-10 gap-y-5 border-y border-paper-200 py-6 md:grid-cols-2 lg:grid-cols-3">
+            {WORKING_PRINCIPLES.map((principle) => (
+              <div key={principle.title} className="flex items-start gap-2.5">
+                <Check
+                  className="mt-1 h-4 w-4 shrink-0 text-accent-600"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="text-sm font-semibold text-ink-950">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-ink-600 sm:text-sm">
+                    {principle.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
 
           {/* Engagement Options */}
-          <div className="mt-14 border-t border-paper-200 pt-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
-                Engagement Options
-              </p>
-              <h2 className="mt-2 text-3xl font-semibold text-ink-950">
-                Three practical ways to work together.
-              </h2>
+          <div className="mt-10">
+            <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
+              <div>
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-700">
+                  Engagement Options
+                </p>
+                <h2 className="mt-1.5 text-2xl font-semibold text-ink-950 sm:text-3xl">
+                  Three practical ways to work together.
+                </h2>
+              </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {ENGAGEMENT_OPTIONS.map((option) => (
                 <div
                   key={option.title}
-                  className="bento-card flex flex-col justify-between rounded-2xl border border-paper-200 bg-white p-6 shadow-[0_6px_24px_rgba(9,17,32,0.03)]"
+                  className="bento-card flex flex-col justify-between rounded-xl border border-paper-200 bg-white p-5 sm:p-6"
                 >
                   <div>
-                    <h3 className="text-lg font-semibold text-ink-950 sm:text-xl">
+                    <h3 className="text-lg font-semibold text-ink-950">
                       {option.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                    <p className="mt-1.5 text-sm text-ink-600">
                       {option.audience}
                     </p>
-                    <ul className="mt-5 space-y-2.5 border-t border-paper-200 pt-4">
+                    <ul className="mt-4 space-y-2 border-t border-paper-200 pt-4">
                       {option.details.map((detail) => (
                         <li
                           key={detail}
-                          className="flex items-start gap-2.5 text-sm text-ink-800"
+                          className="flex items-start gap-2 text-xs leading-relaxed text-ink-800 sm:text-sm"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-accent-600"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-600"
                             aria-hidden="true"
                           />
                           <span>{detail}</span>
@@ -395,10 +401,10 @@ export default function HomePage() {
                     </ul>
                   </div>
 
-                  <div className="mt-6 pt-1">
+                  <div className="mt-5">
                     <Link
                       href={`/contact?topic=${encodeURIComponent(option.topic)}`}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-ink-950/15 bg-paper-50 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-navy-950 hover:text-paper-50"
+                      className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-md border border-ink-950/15 bg-paper-50 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-navy-950 hover:text-paper-50"
                     >
                       {option.ctaLabel}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -412,7 +418,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. FAQ */}
-      <section className="border-t border-paper-200 bg-white py-14 lg:py-16">
+      <section className="border-t border-paper-200 bg-white py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">

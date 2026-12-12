@@ -32,7 +32,7 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className="flex w-full items-center justify-between gap-6 py-4 text-left transition-colors hover:text-accent-700"
+                className="flex w-full items-center justify-between gap-6 py-3.5 text-left transition-colors hover:text-accent-700"
               >
                 <span className="font-display text-base font-semibold text-ink-950 sm:text-lg">
                   {item.question}
