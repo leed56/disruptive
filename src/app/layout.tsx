@@ -71,6 +71,10 @@ export default function RootLayout({
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/images/logo-mark.png`,
     email: SITE_CONFIG.email,
+    parentOrganization: {
+      "@type": "Organization",
+      name: "ISTERLAB GROUP",
+    },
     description: SITE_CONFIG.description,
     areaServed: [
       "Sri Lanka",

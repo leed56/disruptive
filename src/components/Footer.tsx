@@ -13,9 +13,9 @@ export function Footer() {
           <div className="md:col-span-5 lg:col-span-5">
             <Wordmark variant="dark" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              A Sri Lankan software development and AI solutions company serving
-              local and international businesses with practical, well-engineered
-              digital products.
+              A strategic offshore resource and service delivery center
+              established through the ISTERLAB GROUP initiative, operating under
+              the leadership of Synergy AI Solutions.
             </p>
             <p className="mt-4 text-sm">
               <a

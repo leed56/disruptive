@@ -90,35 +90,91 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16 lg:py-24">
+      <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="text-2xl font-semibold text-ink-950 sm:text-3xl">
-                Built for businesses that need clarity, not complexity.
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">
+                Strategic Positioning
+              </p>
+              <h2 className="mt-2.5 text-2xl font-semibold text-ink-950 sm:text-3xl">
+                A strategic offshore resource and service delivery center.
               </h2>
             </div>
-            <div className="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-7">
+            <div className="space-y-4 text-base leading-relaxed text-ink-600 lg:col-span-7">
               <p>
-                Many organizations know their current tools are slowing them
-                down—whether through manual spreadsheets, disconnected software
-                platforms or repetitive administrative work—yet hesitate to
-                invest in technology because past projects felt overcomplicated
-                or poorly aligned with daily operations.
+                Disruptive Solutions is a strategic offshore resource and
+                service delivery center established through the{" "}
+                <strong className="font-semibold text-ink-950">
+                  ISTERLAB GROUP
+                </strong>{" "}
+                initiative, operating under the strategic and technological
+                leadership of{" "}
+                <strong className="font-semibold text-ink-950">
+                  Synergy AI Solutions
+                </strong>
+                .
               </p>
               <p>
-                Disruptive Solutions exists to work differently. We act as a
-                thoughtful engineering partner: listening carefully to how your
-                business runs, defining a realistic scope and delivering clear,
-                usable software that teams can rely on.
+                Its mission is to provide highly skilled, cost-competitive and
+                scalable technical resources, ensuring continuous service
+                availability, operational excellence and efficient execution of
+                international technology projects.
               </p>
               <p>
-                From Sri Lanka, we work with businesses locally and
-                internationally—helping them launch new digital products,
-                modernize existing platforms and introduce practical AI where it
-                genuinely improves operations.
+                By leveraging Sri Lanka&rsquo;s talent pool, Disruptive
+                Solutions supports Synergy AI Solutions and ISTERLAB GROUP in
+                accelerating innovation, optimizing operational costs and
+                strengthening global delivery capabilities, while progressively
+                developing its own regional and international customer
+                portfolio.
               </p>
             </div>
+          </div>
+
+          {/* Three Group Pillars */}
+          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                number: "01",
+                entity: "ISTERLAB",
+                role: "Global Reach.",
+                detail:
+                  "International group initiative connecting markets across Europe, the Middle East, Africa and Asia.",
+              },
+              {
+                number: "02",
+                entity: "Synergy AI Solutions",
+                role: "Technology & Innovation.",
+                detail:
+                  "Strategic and technological leadership driving AI architecture, product direction and engineering standards.",
+              },
+              {
+                number: "03",
+                entity: "Disruptive Solutions",
+                role: "Talent, Efficiency & Global Delivery.",
+                detail:
+                  "Sri Lanka–based engineering and service delivery center powering scalable execution for global and regional clients.",
+              },
+            ].map((item) => (
+              <div
+                key={item.entity}
+                className="rounded-xl border border-paper-200 bg-paper-50 p-6"
+              >
+                <span className="font-mono text-xs font-medium text-accent-700">
+                  {item.number}
+                </span>
+                <h3 className="mt-2.5 text-lg font-semibold text-ink-950">
+                  {item.entity}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-accent-700">
+                  {item.role}
+                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-600">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

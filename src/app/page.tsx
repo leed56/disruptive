@@ -372,39 +372,89 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Global Presence Strip */}
-          <div className="mt-10 rounded-xl border border-paper-200 bg-white p-6">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">
-                <Globe2 className="h-4 w-4" aria-hidden="true" />
-                Global Presence
-              </div>
-              <p className="text-xs text-ink-500">
-                Local engineering leadership with international branch reach
-              </p>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-              {BRANCH_LOCATIONS.map((branch) => (
-                <div
-                  key={branch.country}
-                  className={`rounded-lg border px-3.5 py-2.5 ${
-                    branch.isHq
-                      ? "border-navy-950 bg-navy-950 text-paper-50"
-                      : "border-paper-200 bg-paper-50 text-ink-950"
-                  }`}
-                >
-                  <p className="font-display text-sm font-semibold">
-                    {branch.country}
+          {/* Group Ecosystem & Global Presence */}
+          <div className="mt-10 overflow-hidden rounded-xl border border-paper-200 bg-white">
+            <div className="border-b border-paper-200 bg-navy-950 p-6 text-paper-50 sm:p-7">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent-400">
+                    ISTERLAB GROUP Initiative &middot; Synergy AI Solutions
                   </p>
-                  <p
-                    className={`mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
-                      branch.isHq ? "text-accent-400" : "text-ink-500"
-                    }`}
-                  >
-                    {branch.region}
+                  <h3 className="mt-2 text-xl font-semibold text-paper-50 sm:text-2xl">
+                    Strategic offshore resource &amp; global service delivery
+                    center.
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                    Established through the ISTERLAB GROUP initiative and
+                    operating under the strategic and technological leadership
+                    of Synergy AI Solutions, Disruptive Solutions leverages Sri
+                    Lanka&rsquo;s engineering talent pool to deliver scalable,
+                    cost-competitive international technology projects while
+                    growing its own regional and global client portfolio.
                   </p>
                 </div>
-              ))}
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1">
+                  {[
+                    { name: "ISTERLAB", tagline: "Global Reach." },
+                    {
+                      name: "Synergy AI Solutions",
+                      tagline: "Technology & Innovation.",
+                    },
+                    {
+                      name: "Disruptive Solutions",
+                      tagline: "Talent, Efficiency & Global Delivery.",
+                    },
+                  ].map((pillar) => (
+                    <div
+                      key={pillar.name}
+                      className="flex items-center justify-between gap-3 rounded-lg border border-white/10 bg-navy-900/90 px-4 py-2.5"
+                    >
+                      <span className="font-display text-sm font-semibold text-paper-50">
+                        {pillar.name}
+                      </span>
+                      <span className="text-right font-mono text-[11px] text-accent-300">
+                        {pillar.tagline}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">
+                  <Globe2 className="h-4 w-4" aria-hidden="true" />
+                  Global Presence
+                </div>
+                <p className="text-xs text-ink-500">
+                  Sri Lanka delivery center with international branch reach
+                </p>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+                {BRANCH_LOCATIONS.map((branch) => (
+                  <div
+                    key={branch.country}
+                    className={`rounded-lg border px-3.5 py-2.5 ${
+                      branch.isHq
+                        ? "border-navy-950 bg-navy-950 text-paper-50"
+                        : "border-paper-200 bg-paper-50 text-ink-950"
+                    }`}
+                  >
+                    <p className="font-display text-sm font-semibold">
+                      {branch.country}
+                    </p>
+                    <p
+                      className={`mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] ${
+                        branch.isHq ? "text-accent-400" : "text-ink-500"
+                      }`}
+                    >
+                      {branch.region}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
