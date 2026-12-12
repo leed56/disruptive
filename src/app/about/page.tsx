@@ -176,6 +176,56 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+
+          {/* Heritage & Continuation Block */}
+          <div className="mt-10 rounded-2xl border border-paper-200 bg-paper-50 p-7 sm:p-9">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">
+                  Heritage &amp; Continuity
+                </p>
+                <h3 className="mt-2.5 text-2xl font-semibold text-ink-950">
+                  Built on established expertise—not from scratch.
+                </h3>
+                <p className="mt-4 font-display text-sm font-semibold leading-relaxed text-navy-950">
+                  A new entity. An established heritage. Proven expertise. A
+                  shared global vision.
+                </p>
+              </div>
+
+              <div className="space-y-4 text-sm leading-relaxed text-ink-600 sm:text-base lg:col-span-7">
+                <p>
+                  Disruptive Solutions is not an isolated startup or a business
+                  built from scratch. It represents the natural continuation of{" "}
+                  <strong className="font-semibold text-ink-950">
+                    ISTERLAB
+                  </strong>{" "}
+                  and{" "}
+                  <strong className="font-semibold text-ink-950">IITS</strong>,
+                  now{" "}
+                  <strong className="font-semibold text-ink-950">
+                    Synergy AI Solutions
+                  </strong>
+                  , drawing upon their established technical expertise,
+                  international experience, customer references and proven
+                  operational methodologies.
+                </p>
+                <p>
+                  Established in Sri Lanka, Disruptive Solutions extends this
+                  foundation by providing highly skilled, cost-competitive and
+                  scalable resources, supported by a high-availability global
+                  service delivery model.
+                </p>
+                <p>
+                  Under the technological and strategic leadership of Synergy AI
+                  Solutions, Disruptive Solutions contributes to the
+                  group&rsquo;s international expansion, software engineering,
+                  artificial intelligence, digital transformation and outsourced
+                  operations.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

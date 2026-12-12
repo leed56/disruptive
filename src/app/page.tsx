@@ -385,12 +385,16 @@ export default function HomePage() {
                     center.
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    Established through the ISTERLAB GROUP initiative and
-                    operating under the strategic and technological leadership
-                    of Synergy AI Solutions, Disruptive Solutions leverages Sri
-                    Lanka&rsquo;s engineering talent pool to deliver scalable,
-                    cost-competitive international technology projects while
-                    growing its own regional and global client portfolio.
+                    Established through the ISTERLAB GROUP initiative as the
+                    natural continuation of ISTERLAB and IITS (now Synergy AI
+                    Solutions), Disruptive Solutions draws on proven
+                    international expertise and leverages Sri Lanka&rsquo;s
+                    engineering talent pool for scalable software engineering,
+                    AI, digital transformation and global service delivery.
+                  </p>
+                  <p className="mt-3 font-mono text-[11px] font-medium tracking-[0.06em] text-accent-300">
+                    A new entity. An established heritage. Proven expertise. A
+                    shared global vision.
                   </p>
                 </div>
 
