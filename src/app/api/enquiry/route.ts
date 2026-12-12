@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { ENQUIRY_TOPICS, SITE_CONFIG, type EnquiryTopic } from "@/lib/site";
+
+export const runtime = "nodejs";
 
 interface EnquiryPayload {
   name?: unknown;
@@ -118,41 +121,66 @@ export async function POST(request: NextRequest) {
     description,
   };
 
+  const textBody = [
+    `New project enquiry from ${SITE_CONFIG.domain}`,
+    "",
+    `Name: ${name}`,
+    `Company: ${company || "Not provided"}`,
+    `Email: ${email}`,
+    `Phone / WhatsApp: ${phone || "Not provided"}`,
+    `Need: ${need}`,
+    "",
+    "Project Description:",
+    description,
+  ].join("\n");
+
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpPort = Number(process.env.SMTP_PORT?.trim() || "465");
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
+  const enquiryToEmail =
+    process.env.ENQUIRY_TO_EMAIL?.trim() || smtpUser || SITE_CONFIG.email;
+
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
-  const enquiryToEmail = process.env.ENQUIRY_TO_EMAIL?.trim();
   const enquiryFromEmail = process.env.ENQUIRY_FROM_EMAIL?.trim();
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL?.trim();
   const webhookSecret = process.env.ENQUIRY_WEBHOOK_SECRET?.trim();
 
+  const hasSmtp = Boolean(smtpHost && smtpUser && smtpPass);
   const hasResend = Boolean(resendApiKey && enquiryToEmail && enquiryFromEmail);
   const hasWebhook = Boolean(webhookUrl);
 
-  if (!hasResend && !hasWebhook) {
+  if (!hasSmtp && !hasResend && !hasWebhook) {
     return NextResponse.json(
       {
         ok: false,
         error:
-          "Enquiry delivery is not yet configured on this server. Please configure an email or webhook transport in the server environment before accepting live enquiries.",
+          "Enquiry delivery is not yet configured on this server. Please email inquiry@disruptive.lk directly or configure SMTP/Resend in the server environment.",
       },
       { status: 503 }
     );
   }
 
   try {
-    if (hasResend && resendApiKey && enquiryToEmail && enquiryFromEmail) {
-      const textBody = [
-        `New project enquiry from ${SITE_CONFIG.domain}`,
-        "",
-        `Name: ${name}`,
-        `Company: ${company || "Not provided"}`,
-        `Email: ${email}`,
-        `Phone / WhatsApp: ${phone || "Not provided"}`,
-        `Need: ${need}`,
-        "",
-        "Project Description:",
-        description,
-      ].join("\n");
+    if (hasSmtp && smtpHost && smtpUser && smtpPass) {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass,
+        },
+      });
 
+      await transporter.sendMail({
+        from: `"${SITE_CONFIG.name} Website" <${smtpUser}>`,
+        to: enquiryToEmail,
+        replyTo: `"${name}" <${email}>`,
+        subject: `[Project Enquiry] ${need} — ${name}`,
+        text: textBody,
+      });
+    } else if (hasResend && resendApiKey && enquiryToEmail && enquiryFromEmail) {
       const resendRes = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: {
@@ -173,7 +201,7 @@ export async function POST(request: NextRequest) {
           {
             ok: false,
             error:
-              "We could not deliver your enquiry through the mail service right now. Please try again shortly.",
+              "We could not deliver your enquiry through the mail service right now. Please try again or email inquiry@disruptive.lk directly.",
           },
           { status: 502 }
         );
@@ -197,7 +225,7 @@ export async function POST(request: NextRequest) {
           {
             ok: false,
             error:
-              "We could not deliver your enquiry at the moment. Please try again shortly.",
+              "We could not deliver your enquiry at the moment. Please try again or email inquiry@disruptive.lk directly.",
           },
           { status: 502 }
         );
@@ -217,7 +245,7 @@ export async function POST(request: NextRequest) {
       {
         ok: false,
         error:
-          "A server communication error prevented delivery of your enquiry. Please try again shortly.",
+          "A server communication error prevented delivery of your enquiry. Please try again or email inquiry@disruptive.lk directly.",
       },
       { status: 502 }
     );
