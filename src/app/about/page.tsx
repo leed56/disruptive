@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { buildAbsoluteUrl } from "@/lib/site";
@@ -57,19 +58,34 @@ export default function AboutPage() {
     <>
       <section className="border-b border-paper-200 bg-paper-50 pb-14 pt-28 sm:pb-16 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
-              About Disruptive Solutions
-            </p>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.1] text-ink-950 sm:text-5xl">
-              A Sri Lankan engineering company focused on practical software and
-              AI.
-            </h1>
-            <p className="mt-6 text-base leading-relaxed text-ink-600 sm:text-lg">
-              Disruptive Solutions (Pvt) Ltd builds custom software, AI
-              applications, web and mobile products, and business automation
-              systems for local and international clients.
-            </p>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-700">
+                About Disruptive Solutions
+              </p>
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.1] text-ink-950 sm:text-5xl">
+                A Sri Lankan engineering company focused on practical software
+                and AI.
+              </h1>
+              <p className="mt-6 text-base leading-relaxed text-ink-600 sm:text-lg">
+                Disruptive Solutions (Pvt) Ltd builds custom software, AI
+                applications, web and mobile products, and business automation
+                systems for local and international clients.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="flex items-center justify-center rounded-2xl border border-paper-200 bg-white p-8 shadow-[0_8px_30px_rgba(9,17,32,0.04)] sm:p-10">
+                <Image
+                  src="/images/logo-full.png"
+                  alt="Disruptive Solutions (Pvt) Ltd — Smart Software Development"
+                  width={360}
+                  height={104}
+                  priority
+                  className="h-auto w-full max-w-[340px] object-contain"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
