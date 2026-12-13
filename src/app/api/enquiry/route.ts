@@ -171,12 +171,15 @@ export async function POST(request: NextRequest) {
           user: smtpUser,
           pass: smtpPass,
         },
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
       });
 
       await transporter.sendMail({
-        from: `"${SITE_CONFIG.name} Website" <${smtpUser}>`,
+        from: smtpUser,
         to: enquiryToEmail,
-        replyTo: `"${name}" <${email}>`,
+        replyTo: email,
         subject: `[Project Enquiry] ${need} — ${name}`,
         text: textBody,
       });
@@ -240,7 +243,11 @@ export async function POST(request: NextRequest) {
       },
       { status: 200 }
     );
-  } catch {
+  } catch (err) {
+    console.error(
+      "[enquiry] Delivery failed:",
+      err instanceof Error ? err.message : String(err)
+    );
     return NextResponse.json(
       {
         ok: false,
