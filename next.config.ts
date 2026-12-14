@@ -7,17 +7,15 @@ const LAKBIZ_TARGET =
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  async redirects() {
+  async rewrites() {
     return [
       {
         source: "/lakbiz",
-        destination: `${LAKBIZ_TARGET}/`,
-        permanent: false,
+        destination: `${LAKBIZ_TARGET}/lakbiz`,
       },
       {
         source: "/lakbiz/:path*",
-        destination: `${LAKBIZ_TARGET}/:path*`,
-        permanent: false,
+        destination: `${LAKBIZ_TARGET}/lakbiz/:path*`,
       },
     ];
   },
