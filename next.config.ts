@@ -10,20 +10,6 @@ const BRAINCOINS_TARGET =
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  async redirects() {
-    return [
-      {
-        source: "/braincoins",
-        destination: "/Braincoins",
-        permanent: false,
-      },
-      {
-        source: "/braincoins/:path*",
-        destination: "/Braincoins/:path*",
-        permanent: false,
-      },
-    ];
-  },
   async rewrites() {
     return [
       {
